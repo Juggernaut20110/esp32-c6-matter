@@ -1,0 +1,56 @@
+menu "Door Sensor Configuration"
+
+    config DOOR1_SENSOR_GPIO
+        int "Door 1 hall sensor GPIO number"
+        default 2
+        range 0 6
+        help
+            GPIO connected to the linear hall effect sensor for door 1 (fridge).
+            Must be an ADC1 GPIO (0–6 on ESP32-C6). GPIO 8/9 are strapping pins
+            and must not be used.
+
+    config DOOR2_SENSOR_GPIO
+        int "Door 2 hall sensor GPIO number"
+        default 3
+        range 0 6
+        help
+            GPIO connected to the linear hall effect sensor for door 2 (freezer).
+            Must be a different ADC1 GPIO from DOOR1_SENSOR_GPIO.
+
+    config DOOR1_THRESHOLD_MV
+        int "Door 1 default closed-detection threshold (mV)"
+        default 1800
+        range 0 3300
+        help
+            ADC reading in millivolts above which door 1 is reported as CLOSED
+            (magnet detected). This is the compile-time default; the runtime
+            value is overridden by NVS and can be updated wirelessly via the
+            Matter threshold attribute (cluster 0xFC00, attribute 0x0000 on
+            endpoint 1).
+
+    config DOOR2_THRESHOLD_MV
+        int "Door 2 default closed-detection threshold (mV)"
+        default 1800
+        range 0 3300
+        help
+            Same semantics as DOOR1_THRESHOLD_MV but for door 2 (endpoint 2).
+
+    config DOOR_POLL_MS
+        int "ADC poll interval (milliseconds)"
+        default 100
+        range 50 1000
+        help
+            How frequently (in ms) both hall effect sensors are sampled.
+            Lower values give faster response at slightly higher CPU usage.
+
+    config DOOR_DEBOUNCE_COUNT
+        int "Debounce count (number of stable reads)"
+        default 3
+        range 1 10
+        help
+            A state change is only reported after this many consecutive
+            samples agree on the new state.
+            Total debounce latency = DOOR_POLL_MS × DOOR_DEBOUNCE_COUNT.
+            Default: 3 × 100 ms = 300 ms.
+
+endmenu

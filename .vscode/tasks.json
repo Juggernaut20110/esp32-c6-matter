@@ -1,0 +1,119 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        // -----------------------------------------------------------------
+        // Set target (run once after cloning)
+        // -----------------------------------------------------------------
+        {
+            "label": "ESP-IDF: Set Target esp32c6",
+            "type": "shell",
+            "command": "idf.py set-target esp32c6",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "shared" }
+        },
+        // -----------------------------------------------------------------
+        // Resolve & download esp-matter (run once after cloning)
+        // -----------------------------------------------------------------
+        {
+            "label": "ESP-IDF: Update Dependencies",
+            "type": "shell",
+            "command": "idf.py update-dependencies",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "shared" }
+        },
+        // -----------------------------------------------------------------
+        // Build
+        // -----------------------------------------------------------------
+        {
+            "label": "ESP-IDF: Build",
+            "type": "shell",
+            "command": "idf.py build",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": { "reveal": "always", "panel": "shared" },
+            "problemMatcher": {
+                "owner": "cpp",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            }
+        },
+        // -----------------------------------------------------------------
+        // Flash only
+        // -----------------------------------------------------------------
+        {
+            "label": "ESP-IDF: Flash",
+            "type": "shell",
+            "command": "idf.py flash",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "shared" }
+        },
+        // -----------------------------------------------------------------
+        // Flash + open serial monitor (most common workflow)
+        // -----------------------------------------------------------------
+        {
+            "label": "ESP-IDF: Flash + Monitor",
+            "type": "shell",
+            "command": "idf.py flash monitor",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        // -----------------------------------------------------------------
+        // Serial monitor only (device already flashed)
+        // -----------------------------------------------------------------
+        {
+            "label": "ESP-IDF: Monitor",
+            "type": "shell",
+            "command": "idf.py monitor",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        // -----------------------------------------------------------------
+        // menuconfig (interactive Kconfig GUI in terminal)
+        // -----------------------------------------------------------------
+        {
+            "label": "ESP-IDF: menuconfig",
+            "type": "shell",
+            "command": "idf.py menuconfig",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        // -----------------------------------------------------------------
+        // Erase entire flash (factory reset — clears Matter fabric + NVS)
+        // -----------------------------------------------------------------
+        {
+            "label": "ESP-IDF: Erase Flash",
+            "type": "shell",
+            "command": "idf.py erase-flash",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "shared" }
+        },
+        // -----------------------------------------------------------------
+        // Size analysis
+        // -----------------------------------------------------------------
+        {
+            "label": "ESP-IDF: Size Analysis",
+            "type": "shell",
+            "command": "idf.py size-components",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "shared" }
+        }
+    ]
+}

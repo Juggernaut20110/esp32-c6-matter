@@ -1,0 +1,948 @@
+user@user-Precision-Tower-3620:~/git/esp32-c6-matter$ '/home/user/.espressif/tools/python/v5.4.1/venv/bin/python3' '/home/user/.espressif/v5.4.1/esp-idf/tools/idf_monitor.py' -p /dev/ttyACM0 -b 115200 --toolchain-prefix riscv32-esp-elf- --make ''/home/user/.espressif/tools/python/v5.4.1/venv/bin/python3' '/home/user/.espressif/v5.4.1/esp-idf/tools/idf.py'' --target esp32c6 '/home/user/git/esp32-c6-matter/build/esp32_c6_matter_door_sensor.elf'
+--- esp-idf-monitor 1.9.0 on /dev/ttyACM0 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+I (327) esp_image: segment 3: paddr=001a7ac4 vaddr=40804960 sizeESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4080a9e8
+--- 0x4080a9e8: rv_utils_wait_for_intr at /home/user/.espressif/v5.4.1/esp-idf/components/riscv/include/riscv/rv_utils.h:62
+--- (inlined by) esp_cpu_wait_for_intr at /home/user/.espressif/v5.4.1/esp-idf/components/esp_hw_support/cpu.c:62
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40875730,len:0x16bc
+load:0x4086c110,len:0xdf4
+load:0x4086e610,len:0x3068
+entry 0x4086c11a
+I (23) boot: ESP-IDF v5.4.1 2nd stage bootloader
+I (23) boot: compile time Mar 28 2026 11:18:35
+I (23) boot: chip revision: v0.2
+I (23) boot: efuse block revision: v0.3
+I (24) boot.esp32c6: SPI Speed      : 80MHz
+I (24) boot.esp32c6: SPI Mode       : DIO
+I (24) boot.esp32c6: SPI Flash Size : 4MB
+I (24) boot: Enabling RNG early entropy source...
+I (25) boot: Partition Table:
+I (25) boot: ## Label            Usage          Type ST Offset   Length
+I (25) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (26) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (27) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (27) boot:  3 factory          factory app      00 00 00020000 00250000
+I (28) boot:  4 fctry            WiFi data        01 02 00270000 00006000
+I (28) boot: End of partition table
+I (29) boot: Defaulting to factory image
+I (29) esp_image: segment 0: paddr=00020020 vaddr=42150020 size=3b690h (243344) map
+I (75) esp_image: segment 1: paddr=0005b6b8 vaddr=40800000 size=04960h ( 18784) load
+I (79) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=147a9ch (1342108) map
+I (327) esp_image: segment 3: paddr=001a7ac4 vaddr=40804960 size=0f7c8h ( 63432) load
+I (341) esp_image: segment 4: paddr=001b7294 vaddr=40814130 size=02f64h ( 12132) load
+I (344) esp_image: segment 5: paddr=001ba200 vaddr=50000000 size=0001ch (    28) load
+I (349) boot: Loaded app from partition at offset 0x20000
+I (350) boot: Disabling RNG early entropy source...
+I (351) cpu_start: Unicore app
+I (360) cpu_start: Pro cpu start user code
+I (360) cpu_start: cpu freq: 160000000 Hz
+I (360) app_init: Application information:
+I (360) app_init: Project name:     esp32_c6_matter_door_sensor
+I (361) app_init: App version:      1
+I (361) app_init: Compile time:     Mar 28 2026 11:13:16
+I (361) app_init: ELF file SHA256:  2380ee5ad...
+I (361) app_init: ESP-IDF:          v5.4.1
+I (362) efuse_init: Min chip rev:     v0.0
+I (362) efuse_init: Max chip rev:     v0.99 
+I (362) efuse_init: Chip rev:         v0.2
+I (362) heap_init: Initializing. RAM available for dynamic allocation:
+I (363) heap_init: At 4082F1E0 len 0004D430 (309 KiB): RAM
+I (363) heap_init: At 4087C610 len 00002F54 (11 KiB): RAM
+I (363) heap_init: At 5000001C len 00003FCC (15 KiB): RTCRAM
+I (364) spi_flash: detected chip: generic
+I (364) spi_flash: flash io: dio
+I (366) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (367) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (367) coexist: coex firmware version: e727207
+I (368) coexist: coexist rom version 5b8dcfa
+I (368) main_task: Started on CPU0
+I (368) main_task: Calling app_main()
+I (368) app_main: ========================================
+I (368) app_main:  ESP32-C6 Matter Dual Door Sensor
+I (368) app_main:  Door 1: fridge  (GPIO 2)
+I (368) app_main:  Door 2: freezer (GPIO 3)
+I (368) app_main: ========================================
+I (380) gpio: GPIO[2]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (380) gpio: GPIO[3]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (380) hall_sensor: ADC calibration enabled (curve fitting)
+I (381) hall_sensor: Hall sensors ready. Door1: GPIO2 ch2 thresh=1800mV | Door2: GPIO3 ch3 thresh=1800mV
+I (384) app_matter: Fridge door → Matter endpoint 1
+I (385) app_matter: Freezer door → Matter endpoint 2
+I (395) chip[DL]: NVS set: chip-counters/reboot-count = 2 (0x2)
+I (396) chip[DL]: Real time clock set to 946684800 (2000-01-01 00:00:00 UTC)
+I (397) OPENTHREAD: Host connection mode none
+I (397) phy_init: phy_version 330,4af1121,Feb  6 2025,14:39:13
+I (398) BLE_INIT: Using main XTAL as clock source
+I (398) BLE_INIT: ble controller commit:[c0eafd3]
+I (408) BLE_INIT: Bluetooth MAC: 58:e6:c5:16:db:2e
+I (450) phy: libbtbb version: 99f6adc, Feb  6 2025, 14:39:27
+I (456) NimBLE: GAP procedure initiated: stop advertising.
+
+I (457) CHIP[DL]: BLE host-controller synced
+I(463) OPENTHREAD:[I] CslTxScheduler: Bus TX Time: 0 usec, Latency: 0 usec. Calculated CSL Frame Request Ahead: 20000 usec
+I(463) OPENTHREAD:[I] ChildSupervsn-: Timeout: 0 -> 190
+> I (468) OPENTHREAD: OpenThread attached to netif
+I (470) chip[DL]: OpenThread started: OK
+I (470) chip[DL]: Setting OpenThread device type to ROUTER
+I(471) OPENTHREAD:[I] Notifier------: StateChanged (0x00038210) [MLAddr NetData PanId NetName ExtPanId]
+I(473) OPENTHREAD:[I] RouterTable---: Route table
+I (960) chip[SVR]: Initializing subscription resumption storage...
+I (961) chip[SVR]: Server initializing...
+I (962) chip[TS]: Last Known Good Time: 2026-03-28T15:12:29
+I (962) chip[DMG]: AccessControl: initializing
+I (962) chip[DMG]: Examples::AccessControlDelegate::Init
+I (962) chip[DMG]: AccessControl: setting
+I (963) chip[DMG]: DefaultAclStorage: initializing
+I (963) chip[DMG]: DefaultAclStorage: 0 entries loaded
+I (963) chip[SVR]: WARNING: mTestEventTriggerDelegate is null
+I (973) chip[ZCL]: Using ZAP configuration...
+I (973) esp_matter_cluster: Cluster plugin init common callback
+I (973) chip[DMG]: AccessControlCluster: initializing
+I (973) chip[ZCL]: WRITE ERR: ep 0 clus 0x0000_0030 attr 0x0000_0000 not supported
+I (975) chip[DIS]: Updating services using commissioning mode 1
+I (976) chip[DIS]: CHIP minimal mDNS started advertising.
+I (976) chip[DIS]: Advertise commission parameter vendorID=65521 productID=32768 discriminator=3840/15 cm=1 cp=0
+I (977) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: ED8584755332BE39.
+I (978) chip[DIS]: mDNS service published: _matterc._udp
+I (978) chip[IN]: CASE Server enabling CASE session setups
+I (979) chip[SVR]: Joining Multicast groups
+I (979) chip[SVR]: Server Listening...
+I (981) esp_matter_attribute: ********** R : Endpoint 0x0000's Cluster 0x0000003C's Attribute 0x0000FFFC is 0 **********
+I (982) data_model: Dynamic endpoint 0 added
+E (982) data_model: Cluster cannot be NULL.
+I (982) esp_matter_attribute: ********** R : Endpoint 0x0001's Cluster 0x00000003's Attribute 0x00000001 is 2 **********
+I (983) data_model: Dynamic endpoint 1 added
+E (983) data_model: Cluster cannot be NULL.
+I (983) esp_matter_attribute: ********** R : Endpoint 0x0002's Cluster 0x00000003's Attribute 0x00000001 is 2 **********
+I (984) data_model: Dynamic endpoint 2 added
+E (984) data_model: Cluster cannot be NULL.
+I (987) chip[DL]: Configuring CHIPoBLE advertising (interval 25 ms, connectable)
+I (987) NimBLE: GAP procedure initiated: advertise; 
+I (987) NimBLE: disc_mode=2
+I (987) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=40 adv_itvl_max=40
+I (988) NimBLE: 
+
+I (988) chip[SVR]: SetupQRCode: [MT:Y.K9042C00KA0648G00]
+I (988) chip[SVR]: Copy/paste the below URL in a browser to see the QR Code:
+I (990) chip[SVR]: https://project-chip.github.io/connectedhomeip/qrcode.html?data=MT%3AY.K9042C00KA0648G00
+I (990) chip[SVR]: Manual pairing code: [34970112332]
+I (990) hall_sensor: ADC polling started: 100 ms interval, debounce=3 reads (300 ms)
+I (991) app_main: Initialisation complete.
+I (991) app_main: Waiting for Matter commissioning via BLE...
+I (991) app_main: Use the Matter QR code or manual pairing code to commission.
+I (991) app_main: Chip shell available on USB serial — type 'door help' for commands.
+I (991) main_task: Returned from app_main()
+I (990) chip[DL]: CHIPoBLE advertising started
+I (19951) chip[DL]: BLE GAP connection established (con 0)
+I (19952) chip[DL]: CHIPoBLE advertising stopped
+I (20732) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (20733) chip[BLE]: local and remote recv window sizes = 5
+I (20733) chip[BLE]: selected BTP version 4
+I (20733) chip[BLE]: using BTP fragment sizes rx 244 / tx 244.
+I (20747) chip[DL]: Write request/command received for CHIPoBLE TX CCCD characteristic (con 0 ) indicate = 1
+I (20748) chip[DL]: CHIPoBLE subscribe received
+I (20748) NimBLE: GATT procedure initiated: indicate; 
+I (20749) NimBLE: att_handle=18
+
+I (20763) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (20770) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (20771) chip[EM]: >>> [E:18265r S:0 M:175988773] (U) Msg RX from 0:A5245E728857DB84 [0000] to 0000000000000000 --- Type 0000:20 (SecureChannel:PBKDFParamRequest) (B:98)
+I (20774) chip[EM]: <<< [E:18265r S:0 M:915470] (U) Msg TX from 0000000000000000 to 0:A5245E728857DB84 [0000] [BLE] --- Type 0000:21 (SecureChannel:PBKDFParamResponse) (B:154)
+I (20774) NimBLE: GATT procedure initiated: indicate; 
+I (20774) NimBLE: att_handle=18
+
+I (20776) chip[SVR]: Commissioning session establishment step started
+I (20844) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (20846) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (20848) chip[EM]: >>> [E:18265r S:0 M:175988774] (U) Msg RX from 0:A5245E728857DB84 [0000] to 0000000000000000 --- Type 0000:22 (SecureChannel:PASE_Pake1) (B:92)
+I (20905) chip[EM]: <<< [E:18265r S:0 M:915471] (U) Msg TX from 0000000000000000 to 0:A5245E728857DB84 [0000] [BLE] --- Type 0000:23 (SecureChannel:PASE_Pake2) (B:127)
+I (20906) NimBLE: GATT procedure initiated: indicate; 
+I (20906) NimBLE: att_handle=18
+
+I (20964) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (20965) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (20966) chip[EM]: >>> [E:18265r S:0 M:175988775] (U) Msg RX from 0:A5245E728857DB84 [0000] to 0000000000000000 --- Type 0000:24 (SecureChannel:PASE_Pake3) (B:59)
+I (20968) chip[EM]: <<< [E:18265r S:0 M:915472] (U) Msg TX from 0000000000000000 to 0:A5245E728857DB84 [0000] [BLE] --- Type 0000:40 (SecureChannel:StatusReport) (B:30)
+I (20969) NimBLE: GATT procedure initiated: indicate; 
+I (20969) NimBLE: att_handle=18
+
+I (20971) chip[SC]: SecureSession[0x4081ba70, LSID:6369]: State change 'kEstablishing' --> 'kActive'
+I (20971) chip[SVR]: Commissioning completed session establishment step
+I (20972) chip[DIS]: Updating services using commissioning mode 0
+I (20972) chip[DIS]: CHIP minimal mDNS started advertising.
+I (20972) chip[SVR]: Device completed Rendezvous process
+I (21025) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (21026) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (21028) chip[EM]: >>> [E:18266r S:6369 M:111116329] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:51)
+I (21032) chip[EM]: <<< [E:18266r S:6369 M:114043503] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:88)
+I (21033) NimBLE: GATT procedure initiated: indicate; 
+I (21033) NimBLE: att_handle=18
+
+I (21084) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (21085) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (21087) chip[EM]: >>> [E:18267r S:6369 M:111116330] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:52)
+I (21091) chip[EM]: <<< [E:18267r S:6369 M:114043504] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:67)
+I (21092) NimBLE: GATT procedure initiated: indicate; 
+I (21092) NimBLE: att_handle=18
+
+I (21144) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (21145) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (21147) chip[EM]: >>> [E:18268r S:6369 M:111116331] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:51)
+I (21152) chip[EM]: <<< [E:18268r S:6369 M:114043505] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:67)
+I (21153) NimBLE: GATT procedure initiated: indicate; 
+I (21153) NimBLE: att_handle=18
+
+I (21204) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (21205) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (21207) chip[EM]: >>> [E:18269r S:6369 M:111116332] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:51)
+I (21212) chip[EM]: <<< [E:18269r S:6369 M:114043506] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:67)
+I (21213) NimBLE: GATT procedure initiated: indicate; 
+I (21213) NimBLE: att_handle=18
+
+I (21264) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (21265) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (21267) chip[EM]: >>> [E:18270r S:6369 M:111116333] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:51)
+I (21271) chip[EM]: <<< [E:18270r S:6369 M:114043507] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:66)
+I (21272) NimBLE: GATT procedure initiated: indicate; 
+I (21272) NimBLE: att_handle=18
+
+I (21354) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (21355) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (21357) chip[EM]: >>> [E:18271r S:6369 M:111116334] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:51)
+I (21361) chip[EM]: <<< [E:18271r S:6369 M:114043508] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:66)
+I (21362) NimBLE: GATT procedure initiated: indicate; 
+I (21362) NimBLE: att_handle=18
+
+I (21414) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (21415) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (21417) chip[EM]: >>> [E:18272r S:6369 M:111116335] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:51)
+I (21421) chip[EM]: <<< [E:18272r S:6369 M:114043509] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:66)
+I (21422) NimBLE: GATT procedure initiated: indicate; 
+I (21422) NimBLE: att_handle=18
+
+I (21474) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (22974) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (22976) chip[EM]: >>> [E:18273r S:6369 M:111116336] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:62)
+I (22978) esp_matter_command: Received command 0x00000002 for endpoint 0x0000's cluster 0x0000003E
+I (22979) chip[ZCL]: OpCreds: Certificate Chain request received for DAC
+I (22982) chip[EM]: <<< [E:18273r S:6369 M:114043510] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:557)
+I (22983) NimBLE: GATT procedure initiated: indicate; 
+I (22983) NimBLE: att_handle=18
+
+I (23033) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (23034) NimBLE: GATT procedure initiated: indicate; 
+I (23034) NimBLE: att_handle=18
+
+I (23093) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (23094) NimBLE: GATT procedure initiated: indicate; 
+I (23094) NimBLE: att_handle=18
+
+I (23154) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (23155) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (23157) chip[EM]: >>> [E:18274r S:6369 M:111116337] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:51)
+I (23161) chip[EM]: <<< [E:18274r S:6369 M:114043511] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:88)
+I (23162) NimBLE: GATT procedure initiated: indicate; 
+I (23162) NimBLE: att_handle=18
+
+I (23214) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (23215) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (23217) chip[EM]: >>> [E:18275r S:6369 M:111116338] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:52)
+I (23221) chip[EM]: <<< [E:18275r S:6369 M:114043512] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:67)
+I (23222) NimBLE: GATT procedure initiated: indicate; 
+I (23222) NimBLE: att_handle=18
+
+I (23273) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (25793) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (28295) NimBLE: GATT procedure initiated: indicate; 
+I (28295) NimBLE: att_handle=18
+
+I (28373) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (30863) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (33323) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (33325) chip[EM]: >>> [E:18276r S:6369 M:111116339] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:0A (IM:TimedRequest) (B:39)
+I (33327) chip[EM]: <<< [E:18276r S:6369 M:114043513] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:01 (IM:StatusResponse) (B:38)
+I (33328) NimBLE: GATT procedure initiated: indicate; 
+I (33328) NimBLE: att_handle=18
+
+I (33384) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33384) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (33387) chip[EM]: >>> [E:18276r S:6369 M:111116340] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:65)
+I (33389) chip[FS]: GeneralCommissioning: Received ArmFailSafe (120s)
+I (33389) esp_matter_attribute: ********** R : Endpoint 0x0000's Cluster 0x00000030's Attribute 0x00000000 is 0 **********
+I (33390) esp_matter_attribute: ********** W : Endpoint 0x0000's Cluster 0x00000030's Attribute 0x00000000 is 1 **********
+I (33392) chip[EM]: <<< [E:18276r S:6369 M:114043514] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:66)
+I (33393) NimBLE: GATT procedure initiated: indicate; 
+I (33393) NimBLE: att_handle=18
+
+I (33444) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33444) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (33446) chip[EM]: >>> [E:18277r S:6369 M:111116341] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:51)
+I (33451) chip[EM]: <<< [E:18277r S:6369 M:114043515] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:05 (IM:ReportData) (B:66)
+I (33452) NimBLE: GATT procedure initiated: indicate; 
+I (33452) NimBLE: att_handle=18
+
+I (33504) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33504) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (33506) chip[EM]: >>> [E:18278r S:6369 M:111116342] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:0A (IM:TimedRequest) (B:39)
+I (33508) chip[EM]: <<< [E:18278r S:6369 M:114043516] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:01 (IM:StatusResponse) (B:38)
+I (33509) NimBLE: GATT procedure initiated: indicate; 
+I (33509) NimBLE: att_handle=18
+
+I (33564) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33564) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (33566) chip[EM]: >>> [E:18278r S:6369 M:111116343] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:70)
+I (33569) chip[DL]: NVS set: chip-config/reg-location = 0 (0x0)
+I (33570) chip[DL]: NVS set: chip-config/country-code = "US"
+I (33570) esp_matter_attribute: ********** R : Endpoint 0x0000's Cluster 0x00000030's Attribute 0x00000000 is 1 **********
+I (33572) chip[EM]: <<< [E:18278r S:6369 M:114043517] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:66)
+I (33573) NimBLE: GATT procedure initiated: indicate; 
+I (33573) NimBLE: att_handle=18
+
+I (33624) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33624) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (33626) chip[EM]: >>> [E:18279r S:6369 M:111116344] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:62)
+I (33629) esp_matter_command: Received command 0x00000002 for endpoint 0x0000's cluster 0x0000003E
+I (33629) chip[ZCL]: OpCreds: Certificate Chain request received for PAI
+I (33632) chip[EM]: <<< [E:18279r S:6369 M:114043518] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:527)
+I (33633) NimBLE: GATT procedure initiated: indicate; 
+I (33633) NimBLE: att_handle=18
+
+I (33713) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33713) NimBLE: GATT procedure initiated: indicate; 
+I (33714) NimBLE: att_handle=18
+
+I (33773) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33773) NimBLE: GATT procedure initiated: indicate; 
+I (33773) NimBLE: att_handle=18
+
+I (33834) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33834) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (33837) chip[EM]: >>> [E:18280r S:6369 M:111116345] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)
+I (33839) esp_matter_command: Received command 0x00000000 for endpoint 0x0000's cluster 0x0000003E
+I (33839) chip[ZCL]: OpCreds: Received an AttestationRequest command
+I (33857) chip[ZCL]: OpCreds: AttestationRequest successful.
+I (33861) chip[EM]: <<< [E:18280r S:6369 M:114043519] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:714)
+I (33861) NimBLE: GATT procedure initiated: indicate; 
+I (33862) NimBLE: att_handle=18
+
+I (33893) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33894) NimBLE: GATT procedure initiated: indicate; 
+I (33894) NimBLE: att_handle=18
+
+I (33953) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (33953) NimBLE: GATT procedure initiated: indicate; 
+I (33953) NimBLE: att_handle=18
+
+I (34014) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (34014) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (34017) chip[EM]: >>> [E:18281r S:6369 M:111116346] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:96)
+I (34019) esp_matter_command: Received command 0x00000004 for endpoint 0x0000's cluster 0x0000003E
+I (34019) chip[ZCL]: OpCreds: Received a CSRRequest command
+I (34047) chip[ZCL]: OpCreds: AllocatePendingOperationalKey succeeded
+I (34064) chip[ZCL]: OpCreds: CSRRequest successful.
+I (34067) chip[EM]: <<< [E:18281r S:6369 M:114043520] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:372)
+I (34067) NimBLE: GATT procedure initiated: indicate; 
+I (34068) NimBLE: att_handle=18
+
+I (34103) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (34103) NimBLE: GATT procedure initiated: indicate; 
+I (34104) NimBLE: att_handle=18
+
+I (34193) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (34437) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (34583) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (34586) chip[EM]: >>> [E:18282r S:6369 M:111116347] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:307)
+I (34588) esp_matter_command: Received command 0x0000000B for endpoint 0x0000's cluster 0x0000003E
+I (34589) chip[ZCL]: OpCreds: Received an AddTrustedRootCertificate command
+I (34619) chip[ZCL]: OpCreds: AddTrustedRootCertificate successful.
+I (34621) chip[EM]: <<< [E:18282r S:6369 M:114043521] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:63)
+I (34622) NimBLE: GATT procedure initiated: indicate; 
+I (34622) NimBLE: att_handle=18
+
+I (34674) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (34704) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (34766) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (34769) chip[EM]: >>> [E:18283r S:6369 M:111116348] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:395)
+I (34771) esp_matter_command: Received command 0x00000006 for endpoint 0x0000's cluster 0x0000003E
+I (34772) chip[ZCL]: OpCreds: Received an AddNOC command
+I (34773) chip[FP]: Validating NOC chain
+I (34803) chip[FP]: NOC chain validation successful
+I (34804) chip[FP]: Added new fabric at index: 0x1
+I (34804) chip[FP]: Assigned compressed fabric ID: 0xEAFD09A24E262295, node ID: 0x9598CC62844EA91C
+I (34804) chip[TS]: Last Known Good Time: 2026-03-28T15:12:29
+I (34804) chip[TS]: New proposed Last Known Good Time: 2026-03-21T00:00:00
+I (34805) chip[TS]: Retaining current Last Known Good Time
+I (34811) chip[ZCL]: OpCreds: ACL entry created for Fabric index 0x1 CASE Admin Subject 0xFFFFFFFD00010001
+I (34812) chip[DIS]: Advertise operational node EAFD09A24E262295-9598CC62844EA91C
+I (34812) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: EAFD09A24E262295-9598CC62844EA91C.
+I (34813) chip[DIS]: mDNS service published: _matter._tcp
+I (34813) chip[ZCL]: OpCreds: successfully created fabric index 0x1 via AddNOC
+I (34815) chip[EM]: <<< [E:18283r S:6369 M:114043522] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [2295] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:66)
+I (34816) NimBLE: GATT procedure initiated: indicate; 
+I (34816) NimBLE: att_handle=18
+
+I (34854) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (34855) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (34858) chip[EM]: >>> [E:18284r S:6369 M:111116349] (S) Msg RX from 1:FFFFFFFB00000000 [2295] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:176)
+I (34862) esp_matter_attribute: ********** R : Endpoint 0x0000's Cluster 0x00000030's Attribute 0x00000000 is 1 **********
+I (34863) chip[EM]: <<< [E:18284r S:6369 M:114043523] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [2295] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:66)
+I (34864) NimBLE: GATT procedure initiated: indicate; 
+I (34864) NimBLE: att_handle=18
+
+I (34914) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (34914) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (34916) chip[EM]: >>> [E:18285r S:6369 M:111116350] (S) Msg RX from 1:FFFFFFFB00000000 [2295] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:51)
+I (34920) chip[EM]: <<< [E:18285r S:6369 M:114043524] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [2295] [BLE] --- Type 0001:05 (IM:ReportData) (B:66)
+I (34921) NimBLE: GATT procedure initiated: indicate; 
+I (34921) NimBLE: att_handle=18
+
+I (34974) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+I (34974) CHIP[DL]: Write request received for CHIPoBLE RX characteristic con 0 16
+I (34977) chip[EM]: >>> [E:18286r S:6369 M:111116351] (S) Msg RX from 1:FFFFFFFB00000000 [2295] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:73)
+I(34983) OPENTHREAD:[I] Settings------: Saved ActiveDataset
+I(34983) OPENTHREAD:[I] DatasetManager: Active dataset set
+I(34985) OPENTHREAD:[N] Mle-----------: Role disabled -> detached
+I(34988) OPENTHREAD:[I] Mle-----------: AttachState Idle -> Start
+I (34990) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3
+I (34991) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3
+I (34991) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3
+I (34991) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3
+I(34992) OPENTHREAD:[I] Notifier------: StateChanged (0x111fd11d) [Ip6+ Role LLAddr MLAddr KeySeqCntr Ip6Mult+ Channel PanId NetName ExtPanId ...
+I(34992) OPENTHREAD:[I] Notifier------: StateChanged (0x111fd11d) ... NetworkKey PSKc SecPolicy NetifState ActDset]
+I(34994) OPENTHREAD:[I] AnnounceSender: Stopped
+I(34996) OPENTHREAD:[I] AnnounceSender: ChannelMask:{ 11-26 }, period:21500
+I(34997) OPENTHREAD:[I] AnnounceSender: StartingChannel:14
+I(34997) OPENTHREAD:[I] AnnounceSender: StartingChannel:14
+I (35000) OT_STATE: netif up
+I (35007) chip[DL]: Updating advertising data
+I(35731) OPENTHREAD:[N] Mle-----------: Attach attempt 1, AnyPartition reattaching with Active Dataset
+I(35731) OPENTHREAD:[I] Mle-----------: AttachState Start -> ParentReq
+I(35734) OPENTHREAD:[I] Mle-----------: Send Parent Request to routers (ff02:0:0:0:0:0:0:2)
+I(35741) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:84, chksum:cbed, ecn:no, to:0xffff, sec:no, prio:net
+I(35741) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(35742) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:2]:19788
+I(35972) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:129, chksum:367b, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-86.0
+I(35973) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(35973) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(35975) OPENTHREAD:[I] Mle-----------: Receive Parent Response (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(35976) OPENTHREAD:[I] Notifier------: StateChanged (0x00000100) [KeySeqCntr]
+I(36036) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:129, chksum:5a97, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-74.0
+I(36037) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(36037) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(36039) OPENTHREAD:[I] Mle-----------: Receive Parent Response (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(36241) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:129, chksum:759a, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-81.0
+I(36241) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(36242) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(36243) OPENTHREAD:[I] Mle-----------: Receive Parent Response (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(36487) OPENTHREAD:[I] Mle-----------: Send Child ID Request (fe80:0:0:0:30f1:7859:f63f:dbbf)
+I(36488) OPENTHREAD:[I] Mle-----------: AttachState ParentReq -> ChildIdReq
+I(36497) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:114, chksum:67d2, ecn:no, to:32f17859f63fdbbf, sec:no, prio:net
+I(36497) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(36497) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(36530) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:212, chksum:6956, ecn:no, from:32f17859f63fdbbf, sec:yes, prio:net, rss:-76.5
+I(36531) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(36531) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(36533) OPENTHREAD:[I] Mle-----------: Receive Child ID Response (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(36535) OPENTHREAD:[I] Settings------: Deleted PendingDataset
+I(36535) OPENTHREAD:[I] Mle-----------: AttachState ChildIdReq -> Idle
+I(36536) OPENTHREAD:[N] Mle-----------: RLOC16 fffe -> 1405
+I(36536) OPENTHREAD:[N] Mle-----------: Role detached -> child
+I(36537) OPENTHREAD:[I] Notifier------: StateChanged (0x200012a4) [Role Rloc+ PartitionId NetData Ip6Mult+ PndDset]
+I(36538) OPENTHREAD:[I] BbrLeader-----: PBBR state: Added
+I(36538) OPENTHREAD:[I] BbrLeader-----: Rloc16:0x1400, seqno:122, delay:5, timeout:3600
+I(36541) OPENTHREAD:[I] Settings------: Saved ParentInfo {extaddr:32f17859f63fdbbf, version:4}
+I(36544) OPENTHREAD:[I] Settings------: Saved NetworkInfo {rloc:0x1405, extaddr:624bc3f8d2870ca0, role:child, mode:0x0f, version:5, keyseq:0x4, ...
+I(36545) OPENTHREAD:[I] Settings------: ... pid:0x49d4e724, mlecntr:0x3e9, maccntr:0x3e8, mliid:6913f1a596821298}
+I(36545) OPENTHREAD:[I] AnnounceSender: Started
+I(36550) OPENTHREAD:[I] Settings------: Saved SlaacIidSecretKey
+I(36550) OPENTHREAD:[I] Slaac---------: Generated and saved secret key
+I(36551) OPENTHREAD:[I] Slaac---------: Adding fd91:6131:3248:1:f98f:e439:1607:f639
+I(36554) OPENTHREAD:[I] SrpClient-----: AutoStartState 1stTimeSelect -> Unicast
+I(36555) OPENTHREAD:[I] SrpClient-----: Requesting max tx jitter 700 (OnDeviceReboot)
+I(36555) OPENTHREAD:[I] SrpClient-----: Auto-starting, server [fdbe:870f:a101:69b1:fc4e:2584:8eaa:f288]:53542
+I(36556) OPENTHREAD:[I] SrpClient-----: State Stopped -> Updated
+I (36556) chip[DL]: SRP Client was started, detected server: fdbe:870f:a101:69b1:fc4e:2584:8eaa:f288
+I(36560) OPENTHREAD:[I] RouterTable---: Route table
+I(36560) OPENTHREAD:[I] RouterTable---:      5 0x1400 - parent
+I(36560) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:1}
+I(36561) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nexthop{5 cost:1}
+I(36561) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nexthop{5 cost:1}
+I(36561) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(36562) OPENTHREAD:[I] Notifier------: StateChanged (0x00000001) [Ip6+]
+I (36564) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3
+I (36565) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3
+I (36567) chip[ZCL]: ThreadDiagnosticsDelegate: OnConnectionStatusChanged
+I (36575) esp_matter_attribute: ********** R : Endpoint 0x0000's Cluster 0x00000030's Attribute 0x00000000 is 1 **********
+I (36577) chip[EM]: <<< [E:18286r S:6369 M:114043525] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [2295] [BLE] --- Type 0001:09 (IM:InvokeCommandResponse) (B:65)
+I (36578) NimBLE: GATT procedure initiated: indicate; 
+I (36578) NimBLE: att_handle=18
+
+I (36579) chip[DIS]: Advertise operational node EAFD09A24E262295-9598CC62844EA91C
+I (36580) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: EAFD09A24E262295-9598CC62844EA91C.
+E (36582) chip[DIS]: Failed to advertise records: 46
+I (36582) chip[DIS]: mDNS service published: _matter._tcp
+I (36582) chip[SVR]: Operational advertising enabled
+I (36623) chip[DL]: Confirm received for CHIPoBLE TX characteristic indication (con 0) status= 14 
+W(37284) OPENTHREAD:[W] DuaManager----: Failed to perform next registration: NotFound
+I (37672) chip[DL]: Write request/command received for CHIPoBLE TX CCCD characteristic (con 0 ) indicate = 0
+I (37673) chip[DL]: CHIPoBLE unsubscribe received
+I (37673) chip[DL]: BLE GAP connection terminated (con 0 reason 0x213)
+I (37674) chip[BLE]: Releasing end point's BLE connection back to application.
+I (37674) chip[DL]: Closing BLE GATT connection (con 0)
+E (37674) chip[DL]: ble_gap_terminate() failed: 48
+I (37674) esp_matter_core: BLE Disconnected
+W(39285) OPENTHREAD:[W] DuaManager----: Failed to perform next registration: InvalidState
+I(40282) OPENTHREAD:[I] MlrManager----: MLR Reregister!
+I(40575) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:94, chksum:0962, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-77.0
+I(40576) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(40576) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(40577) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(45991) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:94, chksum:6772, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-81.0
+I(45992) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(45992) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(45994) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(45995) OPENTHREAD:[I] Mle-----------: Send Link Request (fe80:0:0:0:3cbe:ac64:e82c:4c6d)
+I(45995) OPENTHREAD:[I] Mle-----------: Failed to process Advertisement: NoRoute
+I(46004) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:92, chksum:6055, ecn:no, to:3ebeac64e82c4c6d, sec:no, prio:net
+I(46004) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(46005) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(46020) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:97, chksum:adac, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-81.0
+I(46021) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(46021) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(46023) OPENTHREAD:[I] Mle-----------: Receive Link Accept (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(46023) OPENTHREAD:[I] RouterTable---: Route table
+I(46024) OPENTHREAD:[I] RouterTable---:      5 0x1400 - parent
+I(46024) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:1}
+I(46024) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(46024) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nexthop{5 cost:1}
+I(46025) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(46547) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:94, chksum:b4bd, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-86.0
+I(46548) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(46548) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(46549) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(46551) OPENTHREAD:[I] Mle-----------: Send Link Request (fe80:0:0:0:b896:8973:60b3:28aa)
+I(46551) OPENTHREAD:[I] Mle-----------: Failed to process Advertisement: NoRoute
+I(46557) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:92, chksum:e396, ecn:no, to:ba96897360b328aa, sec:no, prio:net
+I(46557) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(46558) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(46579) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:97, chksum:268c, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-89.0
+I(46579) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(46580) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(46581) OPENTHREAD:[I] Mle-----------: Receive Link Accept (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(46582) OPENTHREAD:[I] RouterTable---: Route table
+I(46582) OPENTHREAD:[I] RouterTable---:      5 0x1400 - parent
+I(46582) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:1}
+I(46582) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(46583) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(46583) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(48287) OPENTHREAD:[I] Mle-----------: Attempt to become router
+I(48288) OPENTHREAD:[I] Mle-----------: Send Address Solicit (fdbe:870f:a101:69b1:0:ff:fe00:cc00)
+I(48294) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:73, chksum:7af6, ecn:no, to:0x1400, sec:yes, prio:net
+I(48295) OPENTHREAD:[I] MeshForwarder-:     src:[fdbe:870f:a101:69b1:0:ff:fe00:1405]:61631
+I(48295) OPENTHREAD:[I] MeshForwarder-:     dst:[fdbe:870f:a101:69b1:0:ff:fe00:cc00]:61631
+I(48331) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:73, chksum:cc25, ecn:no, from:0xcc00, sec:yes, prio:net, rss:-72.0
+I(48332) OPENTHREAD:[I] MeshForwarder-:     src:[fdbe:870f:a101:69b1:0:ff:fe00:cc00]:61631
+I(48332) OPENTHREAD:[I] MeshForwarder-:     dst:[fdbe:870f:a101:69b1:0:ff:fe00:1405]:61631
+I(48333) OPENTHREAD:[I] Mle-----------: Receive Address Reply (fdbe:870f:a101:69b1:0:ff:fe00:cc00)
+I(48333) OPENTHREAD:[N] Mle-----------: RLOC16 1405 -> 2c00
+I(48334) OPENTHREAD:[N] Mle-----------: Role child -> router
+I(48334) OPENTHREAD:[N] Mle-----------: Partition ID 0x49d4e724
+I(48335) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(48336) OPENTHREAD:[I] Notifier------: StateChanged (0x00000064) [Role Rloc+ Rloc-]
+I(48342) OPENTHREAD:[I] Settings------: Saved NetworkInfo {rloc:0x2c00, extaddr:624bc3f8d2870ca0, role:router, mode:0x0f, version:5, keyseq:0x4, ...
+I(48343) OPENTHREAD:[I] Settings------: ... pid:0x49d4e724, mlecntr:0x3ec, maccntr:0x3e9, mliid:6913f1a596821298}
+I(48344) OPENTHREAD:[I] AnnounceSender: Started
+I(48344) OPENTHREAD:[I] RouterTable---: Route table
+I(48344) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1}
+I(48345) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:1}
+I(48345) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nexthop{5 cost:1}
+I(48345) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nexthop{5 cost:1}
+I(48346) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(48346) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(48356) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:6966, ecn:no, to:0xffff, sec:no, prio:net
+I(48356) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(48357) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(49200) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(49208) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:1eea, ecn:no, to:0xffff, sec:no, prio:net
+I(49209) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(49209) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(49224) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:c798, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-81.0
+I(49224) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(49225) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(49226) OPENTHREAD:[I] Mle-----------: Receive Link Request (fe80:0:0:0:3cbe:ac64:e82c:4c6d)
+I(49228) OPENTHREAD:[I] Mle-----------: Send Link Accept and Request (fe80:0:0:0:3cbe:ac64:e82c:4c6d)
+I(49236) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:120, chksum:f3b7, ecn:no, to:3ebeac64e82c4c6d, sec:no, prio:net
+I(49237) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(49237) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(49242) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:024d, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-86.0
+I(49242) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(49243) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(49244) OPENTHREAD:[I] Mle-----------: Receive Link Request (fe80:0:0:0:b896:8973:60b3:28aa)
+I(49245) OPENTHREAD:[I] Mle-----------: Send Link Accept and Request (fe80:0:0:0:b896:8973:60b3:28aa)
+I(49252) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:120, chksum:ade2, ecn:no, to:ba96897360b328aa, sec:no, prio:net
+I(49252) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(49253) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(49257) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:107, chksum:658d, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-81.0
+I(49257) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(49258) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(49259) OPENTHREAD:[I] Mle-----------: Receive Link Accept (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(49260) OPENTHREAD:[I] RouterTable---: Route table
+I(49260) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1}
+I(49261) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:1}
+I(49261) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(49261) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nexthop{5 cost:1}
+I(49262) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(49262) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(49271) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:107, chksum:acc1, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-85.0
+I(49271) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(49272) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(49273) OPENTHREAD:[I] Mle-----------: Receive Link Accept (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(49273) OPENTHREAD:[I] RouterTable---: Route table
+I(49273) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1}
+I(49274) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:1}
+I(49274) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(49274) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(49275) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(49275) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(49318) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:4c27, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-76.0
+I(49319) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(49319) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(49320) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(49321) OPENTHREAD:[I] RouterTable---: Route table
+I(49321) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1}
+I(49321) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:3}
+I(49322) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(49322) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(49322) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(49323) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(49658) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:b52c, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-85.0
+I(49658) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(49658) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(49660) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(49660) OPENTHREAD:[I] RouterTable---: Route table
+I(49661) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1} - nexthop{39 cost:1}
+I(49661) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:3}
+I(49661) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(49662) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(49662) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(49662) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(49870) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:e5b4, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-81.0
+I(49871) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(49871) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(49872) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(50774) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:e8d8, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-76.0
+I(50775) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(50775) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(50776) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(50777) OPENTHREAD:[I] RouterTable---: Route table
+I(50777) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1} - nexthop{39 cost:1}
+I(50777) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:5}
+I(50778) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(50778) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(50778) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(50779) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(50908) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(50914) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:782c, ecn:no, to:0xffff, sec:no, prio:net
+I(50915) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(50915) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(50999) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:2abb, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-80.0
+I(51000) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(51000) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(51002) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+W(51285) OPENTHREAD:[W] DuaManager----: Failed to perform next registration: NotFound
+I(53455) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(53461) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:f2f5, ecn:no, to:0xffff, sec:no, prio:net
+I(53462) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(53462) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(54709) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:40d4, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-87.0
+I(54710) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(54710) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(54712) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(54923) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:5c3f, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-76.0
+I(54924) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(54924) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(54925) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(54926) OPENTHREAD:[I] RouterTable---: Route table
+I(54926) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1} - nexthop{39 cost:1}
+I(54927) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:7}
+I(54927) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(54927) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(54928) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(54928) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(55333) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:ac4d, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-82.0
+I(55333) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(55334) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(55335) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(60420) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:5e61, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-77.0
+I(60420) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(60421) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(60422) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(60423) OPENTHREAD:[I] RouterTable---: Route table
+I(60423) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1} - nexthop{39 cost:1}
+I(60423) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:9}
+I(60423) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(60424) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(60424) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(60424) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(61218) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(61223) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:87d2, ecn:no, to:0xffff, sec:no, prio:net
+I(61224) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(61224) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(62985) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:6b79, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-81.0
+I(62985) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(62986) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(62987) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(72388) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:207e, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-87.0
+I(72389) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(72389) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(72391) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(77215) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(77220) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:7581, ecn:no, to:0xffff, sec:no, prio:net
+I(77221) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(77221) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(77823) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:5116, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-76.0
+I(77823) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(77824) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(77825) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(77863) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:2025, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-81.0
+I(77863) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(77863) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(77865) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(92266) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(92273) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:128e, ecn:no, to:0xffff, sec:no, prio:net
+I(92274) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(92274) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(92737) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:9058, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-76.0
+I(92737) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(92738) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(92739) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(92740) OPENTHREAD:[I] RouterTable---: Route table
+I(92740) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1} - nexthop{39 cost:1}
+I(92741) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:11}
+I(92741) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(92741) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(92742) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(92742) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(95507) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:1a68, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-87.0
+I(95508) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(95508) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(95509) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(99582) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:9d06, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-78.0
+I(99583) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(99583) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(99584) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(104257) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(104262) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:fa9a, ecn:no, to:0xffff, sec:no, prio:net
+I(104263) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(104263) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(111612) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:4a2e, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-82.0
+I(111612) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(111613) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(111614) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(114088) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:bf51, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-87.0
+I(114088) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(114088) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(114090) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(115606) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:44d7, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-76.0
+I(115606) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(115607) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(115608) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(115609) OPENTHREAD:[I] RouterTable---: Route table
+I(115609) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1} - nexthop{39 cost:1}
+I(115609) OPENTHREAD:[I] RouterTable---:     16 0x4000 - nexthop{5 cost:13}
+I(115610) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(115610) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(115610) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(115611) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I(122689) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(122695) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:5e40, ecn:no, to:0xffff, sec:no, prio:net
+I(122696) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(122696) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(133677) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:f6e4, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-76.0
+I(133678) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(133678) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(133680) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(136999) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:111a, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-83.0
+I(137000) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(137000) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(137001) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(139305) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:f5cc, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-86.0
+I(139306) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(139306) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(139308) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(141086) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(141092) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:535a, ecn:no, to:0xffff, sec:no, prio:net
+I(141093) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(141093) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(152823) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:032c, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-76.0
+I(152824) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(152824) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(152826) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(152827) OPENTHREAD:[I] RouterTable---: Route table
+I(152827) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nbr{lq[i/o]:3/3 cost:1} - nexthop{39 cost:1}
+I(152827) OPENTHREAD:[I] RouterTable---:     16 0x4000
+I(152827) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(152828) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nbr{lq[i/o]:3/3 cost:1} - nexthop{5 cost:1}
+I(152828) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(152828) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I (153390) chip[FS]: Fail-safe timer expired
+E (153390) chip[SVR]: Failsafe timer expired
+I (153390) chip[SC]: SecureSession[0x4081ba70, LSID:6369]: State change 'kActive' --> 'kPendingEviction'
+E (153391) chip[SVR]: Commissioning failed (attempt 1): 32
+I (153392) chip[DIS]: Updating services using commissioning mode 1
+I(153394) OPENTHREAD:[I] Notifier------: StateChanged (0x00001000) [Ip6Mult+]
+I (153395) chip[DIS]: CHIP minimal mDNS started advertising.
+I (153402) chip[DIS]: Advertise operational node EAFD09A24E262295-9598CC62844EA91C
+I (153404) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: EAFD09A24E262295-9598CC62844EA91C.
+I (153406) chip[DIS]: mDNS service published: _matter._tcp
+I (153407) chip[DIS]: Advertise commission parameter vendorID=65521 productID=32768 discriminator=3840/15 cm=1 cp=0
+I (153409) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: ED8584755332BE39.
+I (153415) chip[DIS]: mDNS service published: _matterc._udp
+I(153419) OPENTHREAD:[I] SrpClient-----: Remove host & services
+I(153429) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:324, chksum:e736, ecn:no, to:0xffff, sec:yes, prio:normal
+I(153430) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:5353
+I(153430) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:fb]:5353
+I(153451) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:324, chksum:7e18, ecn:no, to:0xffff, sec:yes, prio:normal
+I(153452) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:5353
+I(153452) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:fb]:5353
+I(153473) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:324, chksum:e736, ecn:no, to:0xffff, sec:yes, prio:normal
+I(153474) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:5353
+I(153474) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:fb]:5353
+I(153515) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:618, chksum:8518, ecn:no, to:0xffff, sec:yes, prio:normal
+I(153516) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:5353
+I(153516) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:fb]:5353
+I(153570) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:e36e, ecn:no, from:ba96897360b328aa, sec:no, prio:net, rss:-85.0
+I(153570) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:b896:8973:60b3:28aa]:19788
+I(153571) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(153572) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:b896:8973:60b3:28aa,0x9c00)
+I(153589) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(153594) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:bd42, ecn:no, to:0xffff, sec:no, prio:net
+I(153595) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(153595) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(153723) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:7221, ecn:no, from:de45b1a41602f716, sec:no, prio:net, rss:-92.0
+I(153723) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:dc45:b1a4:1602:f716]:19788
+I(153724) OPENTHREAD:[I] MeshForwarder-:     dst:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(153725) OPENTHREAD:[I] Mle-----------: Receive Link Request (fe80:0:0:0:dc45:b1a4:1602:f716)
+I(153727) OPENTHREAD:[I] Mle-----------: Send Link Accept and Request (fe80:0:0:0:dc45:b1a4:1602:f716)
+I(153737) OPENTHREAD:[I] Mac-----------: Frame tx attempt 1/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ack
+I(153744) OPENTHREAD:[I] Mac-----------: Frame tx attempt 2/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ack
+I(153754) OPENTHREAD:[I] Mac-----------: Frame tx attempt 3/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ack
+I(153762) OPENTHREAD:[I] Mac-----------: Frame tx attempt 4/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ack
+I(153771) OPENTHREAD:[I] Mac-----------: Frame tx attempt 5/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ack
+I(153782) OPENTHREAD:[I] Mac-----------: Frame tx attempt 6/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ack
+I(153792) OPENTHREAD:[I] Mac-----------: Frame tx attempt 7/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ack
+I(153809) OPENTHREAD:[I] Mac-----------: Frame tx attempt 8/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ack
+I(153821) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:65c0, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-82.0
+I(153821) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(153822) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(153823) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(153832) OPENTHREAD:[I] Mac-----------: Frame tx attempt 9/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ack
+I(153841) OPENTHREAD:[I] Mac-----------: Frame tx attempt 10/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ac
+I(153851) OPENTHREAD:[I] Mac-----------: Frame tx attempt 11/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ac
+I(153867) OPENTHREAD:[I] Mac-----------: Frame tx attempt 12/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ac
+I(153880) OPENTHREAD:[I] Mac-----------: Frame tx attempt 13/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ac
+I(153891) OPENTHREAD:[I] Mac-----------: Frame tx attempt 14/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ac
+I(153902) OPENTHREAD:[I] Mac-----------: Frame tx attempt 15/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ac
+I(153914) OPENTHREAD:[I] Mac-----------: Frame tx attempt 16/16 failed, error:NoAck, len:104, seqnum:12, type:Data, src:624bc3f8d2870ca0, dst:de45b1a41602f716, sec:no, ac
+I(153915) OPENTHREAD:[N] MeshForwarder-: Failed to send IPv6 UDP msg, len:120, chksum:31ca, ecn:no, to:de45b1a41602f716, sec:no, error:NoAck, prio:net
+I(153916) OPENTHREAD:[N] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(153916) OPENTHREAD:[N] MeshForwarder-:     dst:[fe80:0:0:0:dc45:b1a4:1602:f716]:19788
+I(154517) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:eb79, ecn:no, from:32f17859f63fdbbf, sec:no, prio:net, rss:-74.0
+I(154518) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:30f1:7859:f63f:dbbf]:19788
+I(154518) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(154519) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:30f1:7859:f63f:dbbf,0x1400)
+I(155063) OPENTHREAD:[I] MeshForwarder-: Received IPv6 UDP msg, len:95, chksum:03b6, ecn:no, from:3ebeac64e82c4c6d, sec:no, prio:net, rss:-81.0
+I(155063) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:3cbe:ac64:e82c:4c6d]:19788
+I(155064) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I(155065) OPENTHREAD:[I] Mle-----------: Receive Advertisement (fe80:0:0:0:3cbe:ac64:e82c:4c6d,0x8800)
+I(155096) OPENTHREAD:[I] Mle-----------: Send Advertisement (ff02:0:0:0:0:0:0:1)
+I(155102) OPENTHREAD:[I] MeshForwarder-: Sent IPv6 UDP msg, len:95, chksum:f062, ecn:no, to:0xffff, sec:no, prio:net
+I(155103) OPENTHREAD:[I] MeshForwarder-:     src:[fe80:0:0:0:604b:c3f8:d287:ca0]:19788
+I(155103) OPENTHREAD:[I] MeshForwarder-:     dst:[ff02:0:0:0:0:0:0:1]:19788
+I (155419) chip[NP]: Reverting Thread operational dataset
+I(155426) OPENTHREAD:[N] Mle-----------: Role router -> detached
+I(155427) OPENTHREAD:[N] Mle-----------: Role detached -> disabled
+I(155433) OPENTHREAD:[I] Settings------: Deleted ActiveDataset
+I(155433) OPENTHREAD:[I] DatasetManager: Active dataset deleted
+E (155436) chip[ZCL]: OpCreds: Got FailSafeTimerExpired
+E (155436) chip[ZCL]: OpCreds: Proceeding to FailSafeCleanup on fail-safe expiry!
+E (155436) chip[FP]: Reverting pending fabric data for fabric 0x1
+E (155437) chip[FP]: Warning: metadata not found during delete of fabric 0x1
+I (155439) chip[FP]: Fabric (0x1) deleted.
+I (155439) chip[ZCL]: OpCreds: Fabric index 0x1 was removed
+I (155440) chip[DIS]: Updating services using commissioning mode 1
+I (155441) chip[DIS]: CHIP minimal mDNS started advertising.
+I (155448) chip[DIS]: Advertise commission parameter vendorID=65521 productID=32768 discriminator=3840/15 cm=1 cp=0
+I (155449) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: ED8584755332BE39.
+I (155451) chip[DIS]: mDNS service published: _matterc._udp
+I(155460) OPENTHREAD:[I] Notifier------: StateChanged (0x11002046) [Ip6- Role Rloc- Ip6Mult- NetifState ActDset]
+I(155473) OPENTHREAD:[I] AnnounceSender: Stopped
+I (155473) chip[TS]: Pending Last Known Good Time: 2026-03-28T15:12:29
+I(155475) OPENTHREAD:[I] SrpClient-----: State Updated -> Paused
+I (155475) OT_STATE: netif up
+I(155477) OPENTHREAD:[I] RouterTable---: Route table
+I(155477) OPENTHREAD:[I] RouterTable---:      5 0x1400 - nexthop{39 cost:1}
+I(155478) OPENTHREAD:[I] RouterTable---:     16 0x4000
+I(155478) OPENTHREAD:[I] RouterTable---:     34 0x8800 - nexthop{5 cost:1}
+I(155479) OPENTHREAD:[I] RouterTable---:     39 0x9c00 - nexthop{5 cost:1}
+I(155479) OPENTHREAD:[I] RouterTable---:     51 0xcc00 - nexthop{5 cost:1} - leader
+I(155479) OPENTHREAD:[I] RouterTable---:     11 0x2c00 - me
+I (155478) chip[TS]: Previous Last Known Good Time: 2026-03-28T15:12:29
+I (155480) chip[TS]: Reverted Last Known Good Time to previous value
+E (155481) chip[FP]: Warning: metadata not found during delete of fabric 0x1
+I (155482) chip[ZCL]: OpCreds: Fabric index 0x1 was removed
+I (155482) chip[DIS]: Updating services using commissioning mode 1
+I (155483) chip[DIS]: CHIP minimal mDNS started advertising.
+I (155487) chip[DIS]: Advertise commission parameter vendorID=65521 productID=32768 discriminator=3840/15 cm=1 cp=0
+I (155488) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: ED8584755332BE39.
+E (155490) OPENTHREAD: Failed to send to Thread netif: packet queue full
+I (155491) chip[DIS]: mDNS broadcast full failed in 1 separate send attempts.
+E (155491) chip[DIS]: Failed to advertise records: 3000001
+I (155491) chip[DIS]: mDNS service published: _matterc._udp
+E (155495) chip[SVR]: Warning, failed to delete GroupDataProvider state for fabric index 0x1: d8
+E (155495) chip[ZCL]: OpCreds: failed to delete fabric at index 1: d8
+I (155496) esp_matter_attribute: ********** R : Endpoint 0x0000's Cluster 0x00000030's Attribute 0x00000000 is 1 **********
+I (155496) esp_matter_attribute: ********** W : Endpoint 0x0000's Cluster 0x00000030's Attribute 0x00000000 is 0 **********
+E (155497) chip[DL]: Long dispatch time: 2106 ms, for event type 32784
+I (155502) chip[FS]: Fail-safe cleanly disarmed
+I (155503) chip[DL]: Configuring CHIPoBLE advertising (interval 25 ms, connectable)
+I (155503) NimBLE: GAP procedure initiated: advertise; 
+I (155503) NimBLE: disc_mode=2
+I (155504) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=40 adv_itvl_max=40
+I (155504) NimBLE: 
+
+I (155505) chip[DL]: CHIPoBLE advertising started
+I (155505) chip[SVR]: Server initialization complete
+I (155505) chip[DIS]: Updating services using commissioning mode 1
+I (155507) chip[DIS]: CHIP minimal mDNS started advertising.
+I (155515) chip[DIS]: Advertise commission parameter vendorID=65521 productID=32768 discriminator=3840/15 cm=1 cp=0
+I (155516) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: ED8584755332BE39.
+I (155519) chip[DIS]: mDNS service published: _matterc._udp
+I (155521) chip[DL]: Updating advertising data
+I (155522) chip[DL]: Configuring CHIPoBLE advertising (interval 25 ms, connectable)
+I (155522) chip[DL]: Device already advertising, stop active advertisement and restart
+I (155523) NimBLE: GAP procedure initiated: stop advertising.
+
+I (155523) NimBLE: GAP procedure initiated: advertise; 
+I (155524) NimBLE: disc_mode=2
+I (155524) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=40 adv_itvl_max=40
+I (155524) NimBLE: 
+
+I (155525) chip[ZCL]: ThreadDiagnosticsDelegate: OnConnectionStatusChanged
+I (155526) chip[ZCL]: ThreadDiagnosticsDelegate: OnNetworkFaultChanged
+I (155529) chip[IM]: No subscriptions to resume
+W (155529) app_matter: Could not acquire chip stack lock for threshold sync
+I (183393) chip[DL]: bleAdv Timeout : Start slow advertisement
+I (183394) chip[DL]: Configuring CHIPoBLE advertising (interval 500 ms, connectable)
+I (183394) chip[DL]: Device already advertising, stop active advertisement and restart
+I (183394) NimBLE: GAP procedure initiated: stop advertising.
+
+I (183395) NimBLE: GAP procedure initiated: advertise; 
+I (183395) NimBLE: disc_mode=2
+I (183395) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=800 adv_itvl_max=800
+I (183396) NimBLE: 

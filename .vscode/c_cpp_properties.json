@@ -1,0 +1,42 @@
+{
+    // -------------------------------------------------------------------------
+    // C/C++ IntelliSense configuration for ESP-IDF + esp-matter
+    //
+    // The most reliable way to get full IntelliSense (including connectedhomeip
+    // headers) is to let CMake generate a compile_commands.json after the first
+    // build:
+    //
+    //   idf.py set-target esp32c6
+    //   idf.py update-dependencies
+    //   idf.py build
+    //
+    // Once build/compile_commands.json exists, VS Code uses it automatically
+    // and the includePath / defines below become fallback-only.
+    // -------------------------------------------------------------------------
+    "configurations": [
+        {
+            "name": "ESP-IDF",
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+
+            // Fallback include paths (used before first build)
+            "includePath": [
+                "${workspaceFolder}/main",
+                "${workspaceFolder}/build/config",
+                "${env:IDF_PATH}/components/**",
+                "${workspaceFolder}/managed_components/**"
+            ],
+
+            "defines": [
+                "ESP_PLATFORM",
+                "IDF_VER=\"5.5.3\""
+            ],
+
+            // ESP32-C6 is RISC-V, not Xtensa
+            "compilerPath": "${env:IDF_TOOLS_PATH}/riscv32-esp-elf/bin/riscv32-esp-elf-gcc",
+            "cStandard":   "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ],
+    "version": 4
+}

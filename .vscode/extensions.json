@@ -1,0 +1,15 @@
+{
+    "recommendations": [
+        // Required: ESP-IDF build / flash / monitor / OpenOCD integration
+        "espressif.esp-idf-extension",
+
+        // C/C++ IntelliSense, debugging, code browsing
+        "ms-vscode.cpptools",
+
+        // CMake language support
+        "twxs.cmake",
+
+        // Kconfig syntax highlighting (sdkconfig / Kconfig.projbuild files)
+        "nordic-semiconductor.nrf-kconfig"
+    ]
+}

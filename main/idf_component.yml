@@ -1,0 +1,22 @@
+## IDF Component Manager manifest for esp32-c6-matter-door-sensor
+##
+## esp-matter is the Espressif Matter SDK built on top of connectedhomeip.
+## It provides the Matter data model, Thread (OpenThread) transport, and
+## BLE commissioning for ESP32-C6.
+##
+## After cloning this project run:
+##   idf.py update-dependencies
+## to resolve and download the component.
+##
+## IMPORTANT: Verify that the installed esp-matter version is compatible
+## with your ESP-IDF version (5.5.3).  Check the esp-matter release notes at:
+##   https://github.com/espressif/esp-matter/releases
+## If a specific commit is required, replace ">=1.3.0" with:
+##   git: https://github.com/espressif/esp-matter.git
+##   version: "<commit-sha>"
+
+dependencies:
+  espressif/esp_matter:
+    version: ">=1.3.0"
+  idf:
+    version: ">=5.2.0"

@@ -1,0 +1,74 @@
+# =============================================================================
+# ESP32-C6 Matter Dual Door Sensor - Default SDK Configuration
+# =============================================================================
+# Apply with:  idf.py set-target esp32c6   (auto-reads sdkconfig.defaults)
+# Override:    idf.py menuconfig
+# =============================================================================
+
+# --- Target & Flash ---
+CONFIG_IDF_TARGET="esp32c6"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# --- Partition table ---
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# --- FreeRTOS ---
+# ESP32-C6 is single-core RISC-V
+CONFIG_FREERTOS_UNICORE=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_MAIN_TASK_STACK_SIZE=8192
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096
+
+# --- WiFi: disabled (Thread-only device, OTA via Matter/BDX over Thread) ---
+# esp-idf WiFi driver
+CONFIG_ESP_WIFI_ENABLED=n
+# CHIP-level WiFi station (has default y in chip Kconfig — must explicitly disable)
+CONFIG_ENABLE_WIFI_STATION=n
+CONFIG_ENABLE_WIFI_TELEMETRY=n
+
+# --- IEEE 802.15.4 / OpenThread ---
+# No Wi-Fi needed: device operates over Thread, commissioned via BLE
+CONFIG_IEEE802154_ENABLED=y
+CONFIG_OPENTHREAD_ENABLED=y
+CONFIG_OPENTHREAD_FTD=y
+CONFIG_OPENTHREAD_LOG_LEVEL_DYNAMIC=n
+CONFIG_OPENTHREAD_LOG_LEVEL_INFO=y
+# Auto-start disabled: Thread dataset is provisioned by Matter commissioner
+CONFIG_OPENTHREAD_AUTO_START=n
+
+# --- Bluetooth (BLE used for Matter commissioning only) ---
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_INTERNAL=y
+
+# --- Console: primary on USB Serial/JTAG (/dev/ttyACM0), no secondary ---
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# OpenThread CLI also on USB Serial/JTAG
+CONFIG_OPENTHREAD_CONSOLE_TYPE_USB_SERIAL_JTAG=y
+
+# --- Matter (esp-matter) ---
+CONFIG_ESP_MATTER_ENABLE_DATA_MODEL=y
+# Test VID/PID - replace with real Vendor ID / Product ID for production
+CONFIG_CHIP_DEVICE_VENDOR_ID=0xFFF1
+CONFIG_CHIP_DEVICE_PRODUCT_ID=0x8001
+# Enable chip shell for 'door' debug commands over UART
+CONFIG_ENABLE_CHIP_SHELL=y
+CONFIG_CHIP_TASK_STACK_SIZE=12288
+
+# --- NVS ---
+# Enable encryption in production (requires eFuse key programming)
+CONFIG_NVS_ENCRYPTION=n
+
+# --- Logging ---
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+# Allow upgrading to DEBUG at runtime via chip shell: matter log level debug
+CONFIG_LOG_MAXIMUM_LEVEL_DEBUG=y
+
+# --- Compiler: optimize for size (not debug) ---
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# --- mbedTLS: use hardware AES acceleration + HKDF (required by Matter crypto) ---
+CONFIG_MBEDTLS_HARDWARE_AES=y
+CONFIG_MBEDTLS_HKDF_C=y

@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "app_main.cpp"
+        "app_matter.cpp"
+        "hall_sensor.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        nvs_flash
+        esp_adc
+        esp_event
+        esp_netif
+        esp_timer
+)
